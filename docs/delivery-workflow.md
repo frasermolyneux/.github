@@ -41,11 +41,19 @@ person or session doing the work is not already allowed to do.
 The owner may approve a bounded plan. Work matching that plan can proceed;
 material deviations go back to the owner.
 
+Whether owner approval is needed depends on the actual change and its impact, not
+on which files it touches. Editing a workflow file is routine unless it changes
+authority, release gates or production-wide behaviour.
+
 Repository access does not grant server, cloud-console, credential or production
-access. Outside reviewed workflows and documented owner procedures, do not
+access. Contributors and agents running in cloud or CI environments do not
 connect to hosts (including read-only), retrieve credentials, run state
-operations or change production directly. Report the evidence that is missing
-and hand host or production operations to the owner.
+operations or change production directly; reviewed workflows act only within
+what they define. Report the evidence that is missing and hand host or
+production operations to the owner. An owner may keep a separate local procedure
+for their own sessions; it applies only under its own stated conditions, is not
+part of this guide, and gives no authority to anyone else or in any other
+environment.
 
 ## 3. Pull requests
 
@@ -60,9 +68,13 @@ and hand host or production operations to the owner.
 - A neutral or skipped result is neither a pass nor an automatic block; establish
   whether that evidence is required. Never bypass or waive a required check, and
   do not replace a working check with a weaker one to get a merge through.
-- Recheck after every change to the head, including branch updates. Check whether
-  auto-merge is enabled before triggering anything that could merge the pull
-  request.
+- Recheck checks and review after every change to the head, including branch
+  updates. Confirm a review or approval covers the current head; one given on an
+  earlier head does not cover substantive later changes. Check whether auto-merge
+  is enabled before triggering anything that could merge the pull request.
+- Reviewers, human or automated, block only with a specific, evidenced concern and
+  what would resolve it. Do not veto on preference, speculation or pre-existing
+  issues unrelated to the change; say plainly when a finding is non-blocking.
 
 ## 4. Release and verification
 
@@ -73,6 +85,10 @@ Before merging, establish what the merge will release:
 - which workflows the merge triggers (path filters, tags, `workflow_run` chains),
   any manual approval or activation step, and how to roll back;
 - the smallest check that proves the intended outcome where it runs.
+
+Keep evidence bounded: gather what shows the outcome, agree a limit for any
+investigation or watch, and report what remains unproven rather than collecting
+more without end.
 
 Then verify the outcome at its real destination:
 
@@ -123,17 +139,33 @@ activity, and separate what was verified from what was inferred. When
 coordinating several agents, relay outcomes, blockers and decisions, not
 progress.
 
-## Keeping repositories consistent
+## Adopting this guide
 
-Each catalogued repository carries a summary of this workflow in a marked
-`Delivery workflow` section of its `AGENTS.md`, and its `CLAUDE.md` imports
-`AGENTS.md` for Claude Code. Keep the marked section identical across
-repositories; put repository-specific guidance outside it. Documented exceptions
-keep their own narrower instructions.
+This document is the single canonical copy. Link to it rather than copying or
+summarising its policy into other repositories, so there is one place to update.
+
+- When onboarding a repository or changing its instructions, add a short link to
+  this guide in its `AGENTS.md`, using the absolute URL so it works from any
+  repository:
+
+  ```markdown
+  Follow the shared [delivery workflow](https://github.com/frasermolyneux/.github/blob/main/docs/delivery-workflow.md). Repository-specific exceptions are listed below.
+  ```
+
+  Put repository-specific exceptions, stricter rules and commands in that local
+  `AGENTS.md`.
+- GitHub Copilot reads repository instructions from `.github/copilot-instructions.md`
+  and `AGENTS.md`. Claude Code reads `CLAUDE.md`, which can import `AGENTS.md`
+  with an `@AGENTS.md` line so both tools share one set of local instructions.
+- A link in an instructions file, README or template tells a reader where to look.
+  It is not policy an assistant is guaranteed to have loaded, and inherited
+  templates apply only to repositories without their own. Keep rules an
+  assistant must always follow, such as a stricter local requirement, in that
+  repository's own instructions.
 
 ## Improving this workflow
 
 After a significant piece of work, note avoidable corrections, repeated
 questions and unsupported claims. Propose improvements to this document by pull
-request, keeping it short. When the shared summary changes, increment the
-marker version and roll out the new section to every repository.
+request, keeping it short. Because repositories link rather than copy, an update
+here applies everywhere without a rollout.

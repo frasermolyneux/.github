@@ -1,3 +1,5 @@
+<!-- Shared delivery guidance: https://github.com/frasermolyneux/.github/blob/main/docs/delivery-workflow.md -->
+
 ## Summary
 
 <!-- What changed, why, and the intended outcome? -->

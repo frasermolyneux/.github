@@ -15,9 +15,8 @@ This is the personal-account default community-health repository for
   changing shared guidance. Apply only the sections supported by the target
   repository and task; repository-specific instructions remain authoritative.
 - Shared delivery guidance lives in
-  [docs/delivery-workflow.md](../docs/delivery-workflow.md); the marked
-  `Delivery workflow` section rolled out to repository `AGENTS.md` files must
-  stay consistent with it.
+  [docs/delivery-workflow.md](../docs/delivery-workflow.md). Keep it as the single
+  canonical copy and link to it, rather than copy it, from other repositories.
 
 For Markdown or template changes, inspect the rendered structure, verify
 changed relative links, and run `git diff --check`.

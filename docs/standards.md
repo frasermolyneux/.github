@@ -129,7 +129,8 @@ For each change:
 
 For how a change moves from idea to verified outcome, including pull request
 readiness, release verification, and cross-repository work, follow the
-[delivery workflow](delivery-workflow.md).
+[delivery workflow](delivery-workflow.md). Link to it rather than copying it into
+other repositories.
 
 Do not introduce a tool, workflow, abstraction, or governance file solely to
 claim compliance with this document.
