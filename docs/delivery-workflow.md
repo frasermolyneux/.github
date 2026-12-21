@@ -36,7 +36,7 @@ person or session doing the work is not already allowed to do.
 | Owner | Sets direction and approves exceptions. The owner's acceptance of risk does not transfer to anyone else. | — |
 | Trusted collaborators | Routine, reversible changes merged after current checks and review, released through the normal automated path. Verified routine promotions and harmless maintenance. | Changes to authority (permissions, identities, secrets, rulesets, release gates, bot policy) or high-impact behaviour (security boundaries, destructive data or infrastructure changes, production-wide effects). |
 | AI assistants | Within the authority of the person and session running them, and the agreed task. | Anything their operator would need approval for, and anything outside the agreed task. |
-| Automation | Only what its reviewed workflow defines. | Changes to that workflow. |
+| Automation | Only what its reviewed workflow defines. | Changes to that workflow that alter authority or high-impact behaviour. A wording-only change does not need approval just because it edits a workflow. |
 
 The owner may approve a bounded plan. Work matching that plan can proceed;
 material deviations go back to the owner.
@@ -46,14 +46,15 @@ on which files it touches. Editing a workflow file is routine unless it changes
 authority, release gates or production-wide behaviour.
 
 Repository access does not grant server, cloud-console, credential or production
-access. Contributors and agents running in cloud or CI environments do not
-connect to hosts (including read-only), retrieve credentials, run state
+access. Contributors and the agents they run, whether local, cloud or CI-hosted,
+do not connect to hosts (including read-only), retrieve credentials, run state
 operations or change production directly; reviewed workflows act only within
 what they define. Report the evidence that is missing and hand host or
-production operations to the owner. An owner may keep a separate local procedure
-for their own sessions; it applies only under its own stated conditions, is not
-part of this guide, and gives no authority to anyone else or in any other
-environment.
+production operations to the owner. This does not redefine the role of a human
+operator who has been separately authorised to do such work. An owner may keep a
+separate local procedure for their own sessions; it applies only under its own
+stated conditions, is not part of this guide, and gives no authority to anyone
+else or in any other environment.
 
 ## 3. Pull requests
 
@@ -168,4 +169,5 @@ summarising its policy into other repositories, so there is one place to update.
 After a significant piece of work, note avoidable corrections, repeated
 questions and unsupported claims. Propose improvements to this document by pull
 request, keeping it short. Because repositories link rather than copy, an update
-here applies everywhere without a rollout.
+here reaches every repository that links to this guide without a rollout;
+repositories with their own exceptions keep them.
