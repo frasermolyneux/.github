@@ -16,3 +16,8 @@ Keep inherited content short, technology-neutral, and broadly applicable.
 The [lightweight engineering standards](docs/standards.md) summarize practical
 development, testing, deployment, security, documentation, and observability
 approaches already used across the current repositories.
+
+The [delivery workflow](docs/delivery-workflow.md) is the single canonical
+description of how changes move from idea to verified outcome across the
+catalogued repositories, for people and AI assistants alike. Repositories link to
+it rather than copy it.

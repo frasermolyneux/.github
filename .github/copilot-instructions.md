@@ -14,6 +14,9 @@ This is the personal-account default community-health repository for
 - Use [the lightweight engineering standards](../docs/standards.md) when
   changing shared guidance. Apply only the sections supported by the target
   repository and task; repository-specific instructions remain authoritative.
+- Shared delivery guidance lives in
+  [docs/delivery-workflow.md](../docs/delivery-workflow.md). Keep it as the single
+  canonical copy and link to it, rather than copy it, from other repositories.
 
 For Markdown or template changes, inspect the rendered structure, verify
 changed relative links, and run `git diff --check`.
