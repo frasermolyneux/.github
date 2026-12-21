@@ -69,10 +69,15 @@ else or in any other environment.
 - A neutral or skipped result is neither a pass nor an automatic block; establish
   whether that evidence is required. Never bypass or waive a required check, and
   do not replace a working check with a weaker one to get a merge through.
-- Recheck checks and review after every change to the head, including branch
-  updates. Confirm a review or approval covers the current head; one given on an
-  earlier head does not cover substantive later changes. Check whether auto-merge
-  is enabled before triggering anything that could merge the pull request.
+- Reassess checks, reviews and approvals after every head change, including
+  branch updates. Where final-head review is required, confirm it was completed
+  on that revision. A pending request, an earlier review or an empty thread
+  list does not establish this.
+  Check auto-merge before triggering anything that could merge the pull request.
+- Keep validation tied to the changes it checks. Unrelated label changes should
+  neither restart validation nor cancel stateful work. Route plan-only requests
+  through the repository's existing trust and approval rules without replacing
+  current-head validation with a skipped job or an older result.
 - Reviewers, human or automated, block only with a specific, evidenced concern and
   what would resolve it. Do not veto on preference, speculation or pre-existing
   issues unrelated to the change; say plainly when a finding is non-blocking.
@@ -87,11 +92,17 @@ Before merging, establish what the merge will release:
   any manual approval or activation step, and how to roll back;
 - the smallest check that proves the intended outcome where it runs.
 
-Keep evidence bounded: gather what shows the outcome, agree a limit for any
-investigation or watch, and report what remains unproven rather than collecting
-more without end.
+Before release or promotion, revisit the source pull requests, even if merged.
+Check late findings against the revision about to ship. Resolve blockers for
+the affected output and explain why any remaining findings do not block it.
 
-Then verify the outcome at its real destination:
+Set a limit for any investigation or watch and report what remains unproven.
+For workloads, record the target and expected lifecycle, then compare readiness
+and one meaningful workload signal before and after activation. Note the
+revision and start and end times for each window. Use read-only observations;
+do not trigger side effects to manufacture activity.
+
+Verify the outcome at its real destination:
 
 | Output | Evidence of success |
 |---|---|
@@ -105,8 +116,9 @@ Then verify the outcome at its real destination:
 When using telemetry, use the actual activation time rather than the merge time,
 set and confirm the query's time range, count successes as well as failures,
 separate retries from unique events, and do not infer cause from timing alone.
-Agree a stopping point for any watch. If no relevant activity occurs, report the
-outcome as unverified, say what would verify it, and move on.
+Distinguish expected silence (for example, between scheduled runs) from missing
+telemetry. Neither proves availability. Say what remains unknown and what would
+verify it.
 
 ## 5. Changes across repositories
 
@@ -117,15 +129,14 @@ For estate-wide or multi-repository work:
    then confirm from each repository what it actually builds, publishes and
    deploys. Catalogue fields, topics and analysis declarations are
    configuration, not proof.
-2. Identify producers and consumers and order the work: shared actions released
-   and pinned before callers; packages published and verified before consumers;
-   applications deployed after their dependencies. Work in parallel where
-   nothing depends on it.
-3. Give each deliverable a single owner, whether a person, session or agent, and
-   avoid parallel work on the same files.
-4. Track each deliverable with a short handoff: **deliverable · target revision ·
-   dependency or gate · last verified state and evidence · next action or
-   decision**.
+2. Start independent discovery in parallel, even while a dependency is pending.
+   Sequence only dependent work: release and pin shared actions before updating
+   callers, publish and verify packages before updating consumers, and deploy
+   applications after their dependencies.
+3. Give each output one owner and avoid parallel edits to the same files.
+4. For each unfinished output, hand off the **owner, target and revision, latest
+   evidence, dependency or gate, next action and what triggers it** (for example,
+   a package appearing on the feed or the agreed watch window ending).
 5. Close each deliverable explicitly as verified, not applicable, or blocked with
    the decision needed. Treat incidental findings as separate work rather than
    extending the task.

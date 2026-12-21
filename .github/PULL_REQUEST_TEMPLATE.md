@@ -14,7 +14,7 @@ Closes #
 
 ## Impact and risk
 
-<!-- Note affected consumers, compatibility concerns, rollout steps, or rollback needs. What will merging release, including earlier merged changes not yet live, and how will the outcome be verified where it runs? Write "None" if not applicable. -->
+<!-- Note affected consumers, compatibility, rollout and rollback. What will merging release, including earlier changes not yet live? Where applicable, what will you compare before and after rollout, where and over what period? Write "None" if not applicable. -->
 
 - **Impact:**
 - **Risk and rollback:**
