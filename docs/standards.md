@@ -127,5 +127,9 @@ For each change:
 5. Record validation, deployment impact, and security-sensitive changes in the
    pull request.
 
+For how a change moves from idea to verified outcome, including pull request
+readiness, release verification, and cross-repository work, follow the
+[delivery workflow](delivery-workflow.md).
+
 Do not introduce a tool, workflow, abstraction, or governance file solely to
 claim compliance with this document.
