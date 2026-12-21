@@ -56,9 +56,9 @@ unit and integration test suites in
   credentials.
 - Give workflows the minimum permissions required for each job and use
   concurrency controls to prevent overlapping environment changes.
-- Verify deployments with a health, information, version, or equivalent
-  workload-specific check. Keep rollback or destroy paths explicit where the
-  workload supports them.
+- Use the [release and verification guidance](delivery-workflow.md#4-release-and-verification)
+  to check the deployed revision and workload behavior. Keep rollback or
+  destroy paths explicit where the workload supports them.
 
 The current estate uses these patterns in application repositories such as
 [`frasermolyneux/portal-web`](https://github.com/frasermolyneux/portal-web) and
