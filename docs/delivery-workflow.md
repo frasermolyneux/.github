@@ -158,11 +158,13 @@ For estate-wide or multi-repository work:
 For a clean slate or close-out, for each catalogued repository inventory the
 non-default remote branches and classify each as:
 
-- **(a)** already on the default branch, or its pull request merged (including
-  squash merges, whose commits will not be ancestors of the default branch);
+- **(a)** already on the default branch, or its pull request merged with the
+  branch tip still at that pull request's recorded head (including squash
+  merges, whose commits will not be ancestors of the default branch);
 - **(b)** a closed, unmerged pull request;
-- **(c)** no pull request;
-- **(d)** an open pull request.
+- **(c)** no pull request, including a branch whose tip has moved past its
+  merged pull request's head;
+- **(d)** an open pull request, which takes precedence over the other classes.
 
 Delete (a) without asking, but only branches your own workstream or a bot
 created. Put (b) and (c) in a single owner decision list with links and how far
