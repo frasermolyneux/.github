@@ -54,7 +54,12 @@ production operations to the owner. This does not redefine the role of a human
 operator who has been separately authorised to do such work. An owner may keep a
 separate local procedure for their own sessions; it applies only under its own
 stated conditions, is not part of this guide, and gives no authority to anyone
-else or in any other environment.
+else or in any other environment. For bare-metal hosts, the canonical
+owner-session rules are the Operational access section of
+[`platform-baremetal`'s `AGENTS.md`](https://github.com/frasermolyneux/platform-baremetal/blob/main/AGENTS.md#operational-access):
+qualifying owner sessions may run the named business-as-usual operations listed
+there without asking, and everything else stays read-only. Collaborators, cloud
+agents and CI still have no host access.
 
 ## 3. Pull requests
 
@@ -136,10 +141,37 @@ For estate-wide or multi-repository work:
 3. Give each output one owner and avoid parallel edits to the same files.
 4. For each unfinished output, hand off the **owner, target and revision, latest
    evidence, dependency or gate, next action and what triggers it** (for example,
-   a package appearing on the feed or the agreed watch window ending).
+   a package appearing on the feed, the agreed watch window ending or the next
+   scheduled [check-in](#6-escalation-and-reporting)).
 5. Close each deliverable explicitly as verified, not applicable, or blocked with
    the decision needed. Treat incidental findings as separate work rather than
    extending the task.
+6. Before declaring the workstream done, re-check every outcome stated in the
+   brief against live evidence across the whole relevant scope: for estate-wide
+   work, each repository catalogued in `platform-workloads` `main`, not an
+   owner-wide search. Check what the outcome names, including branches and
+   workspaces as well as pull requests where the brief covers them. Report
+   anything not met as unmet, with the reason.
+
+### Branch and workspace clean-up
+
+For a clean slate or close-out, for each catalogued repository inventory the
+non-default remote branches and classify each as:
+
+- **(a)** already on the default branch, or its pull request merged with the
+  branch tip still at that pull request's recorded head (including squash
+  merges, whose commits will not be ancestors of the default branch);
+- **(b)** a closed, unmerged pull request;
+- **(c)** no pull request, including a branch whose tip has moved past its
+  merged pull request's head;
+- **(d)** an open pull request, which takes precedence over the other classes.
+
+Delete (a) without asking, but only branches your own workstream or a bot
+created. Put (b) and (c) in a single owner decision list with links and how far
+ahead of the default branch each is. Leave (d), and never touch another person's
+branch without agreement. Clean up local worktrees by archiving finished app
+sessions, not by deleting directories by hand. Repositories should have
+delete-branch-on-merge enabled so (a) does not accumulate.
 
 ## 6. Escalation and reporting
 
@@ -150,6 +182,17 @@ the evidence and the specific decision needed. Report outcomes rather than
 activity, and separate what was verified from what was inferred. When
 coordinating several agents, relay outcomes, blockers and decisions, not
 progress.
+
+When a pull request reaches a gate only a human can clear, such as a required
+human review or approval, a manual release step or an authority decision, raise
+it with the owner straight away rather than leaving it waiting silently. Batch
+it with other open gates and give direct links.
+
+A coordinating Project or session running a multi-session or long workstream
+schedules its own recurring check-in every 15-30 minutes using the app's session
+automation, because an idle session has nothing else to wake it. At each
+check-in, review the status of its children, unblock or resume idle work and
+raise gates. Clear the schedule when the workstream closes.
 
 ## Adopting this guide
 
