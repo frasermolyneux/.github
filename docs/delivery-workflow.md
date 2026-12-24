@@ -71,13 +71,20 @@ agents and CI still have no host access.
   - unresolved review threads and actionable findings, including from scanners
     that are not required;
   - the actual failing job and message, read before re-running anything.
+- An inferred conflict between CODEOWNERS and available reviewers does not by
+  itself prove a merge is blocked. Inspect GitHub's current-head mergeability
+  and review decision alongside the active rules and documented requirements.
+  Distinguish unknown or pending status from a confirmed block; continue
+  independent review work and escalate an actual gate with the exact evidence.
 - A neutral or skipped result is neither a pass nor an automatic block; establish
   whether that evidence is required. Never bypass or waive a required check, and
   do not replace a working check with a weaker one to get a merge through.
 - Reassess checks, reviews and approvals after every head change, including
   branch updates. Where final-head review is required, confirm it was completed
-  on that revision. A pending request, an earlier review or an empty thread
-  list does not establish this.
+  on that revision by the required reviewers. A pending request, an empty
+  reviewer list, an earlier review or an empty thread list does not establish
+  that the required review was submitted on that revision. Inspect and address
+  actual findings.
   Check auto-merge before triggering anything that could merge the pull request.
 - Keep validation tied to the changes it checks. Unrelated label changes should
   neither restart validation nor cancel stateful work. Route plan-only requests
