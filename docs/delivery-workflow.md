@@ -56,10 +56,8 @@ separate local procedure for their own sessions; it applies only under its own
 stated conditions, is not part of this guide, and gives no authority to anyone
 else or in any other environment. For bare-metal hosts, the canonical
 owner-session rules are the Operational access section of
-[`platform-baremetal`'s `AGENTS.md`](https://github.com/frasermolyneux/platform-baremetal/blob/main/AGENTS.md#operational-access):
-qualifying owner sessions may run the named business-as-usual operations listed
-there without asking, and everything else stays read-only. Collaborators, cloud
-agents and CI still have no host access.
+[`platform-baremetal`'s `AGENTS.md`](https://github.com/frasermolyneux/platform-baremetal/blob/main/AGENTS.md#operational-access).
+Collaborators, cloud agents and CI still have no host access.
 
 ## 3. Pull requests
 
