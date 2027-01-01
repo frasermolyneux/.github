@@ -33,7 +33,7 @@ person or session doing the work is not already allowed to do.
 
 | Who | Can proceed | Needs explicit owner approval |
 |---|---|---|
-| Owner | Sets direction and approves exceptions. The owner's acceptance of risk does not transfer to anyone else. | — |
+| Owner | Sets direction and approves exceptions. No one else may accept risk on the owner's behalf. The existing automated Invision test release path may use the standing owner acceptance documented in the [Invision delivery and recovery skill](https://github.com/frasermolyneux/platform-workloads/blob/main/.github/skills/invision-delivery-recovery/SKILL.md). | — |
 | Trusted collaborators | Routine, reversible changes merged after current checks and review, released through the normal automated path. Verified routine promotions and harmless maintenance. | Changes to authority (permissions, identities, secrets, rulesets, release gates, bot policy) or high-impact behaviour (security boundaries, destructive data or infrastructure changes, production-wide effects). |
 | AI assistants | Within the authority of the person and session running them, and the agreed task. | Anything their operator would need approval for, and anything outside the agreed task. |
 | Automation | Only what its reviewed workflow defines. | Changes to that workflow that alter authority or high-impact behaviour. A wording-only change does not need approval just because it edits a workflow. |
